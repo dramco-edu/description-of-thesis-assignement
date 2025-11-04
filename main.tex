@@ -1,0 +1,144 @@
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Page setup ----------
+\usepackage[margin=2cm]{geometry}
+\usepackage{lmodern,microtype}
+\usepackage[T1]{fontenc}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=2pt,leftmargin=*}
+\usepackage{booktabs}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% ---------- KU Leuven-ish aesthetics ----------
+\usepackage{xcolor}
+\definecolor{KULBlue}{HTML}{1E6AA7}
+\definecolor{KULTeal}{HTML}{5B8FA7}
+\definecolor{KULGrey}{HTML}{4D4D4D}
+\definecolor{InstrBg}{HTML}{EAF2F9}
+\definecolor{InstrFrame}{HTML}{1E6AA7}
+\colorlet{HolidayColor}{KULTeal!35}
+
+\usepackage[skins,breakable]{tcolorbox}
+\tcbset{colback=InstrBg, colframe=InstrFrame, left=6pt, right=6pt, top=6pt, bottom=6pt, arc=2mm}
+
+\usepackage{titlesec}
+\titleformat{\paragraph}{\bfseries\color{KULBlue}}{}{}{}
+\titlespacing*{\paragraph}{0pt}{6pt}{3pt}
+
+% ---------- Dates ----------
+\usepackage{datetime2}
+
+% ---------- Gantt chart ----------
+\usepackage{tikz}
+\usetikzlibrary{backgrounds}
+\usepackage{pdflscape}
+\usepackage{pgfgantt}
+
+% ---------- Instruction toggle ----------
+\newif\ifshowinstructions
+\showinstructionstrue % set to \showinstructionsfalse to hide
+\newcommand{\instructions}[1]{%
+  \ifshowinstructions
+    \begin{tcolorbox}[breakable,title=\normalsize Instruction]
+      #1
+    \end{tcolorbox}
+  \fi
+}
+
+% ---------- Metadata ----------
+\newcommand{\ThesisTitle}{Master Thesis One-Page Description}
+\newcommand{\StudentName}{Your Name}
+\newcommand{\Supervisor}{Supervisor Name}
+\newcommand{\CoSupervisor}{Co-supervisor Name}
+\newcommand{\Affiliation}{Technologiecampus Gent \\ Faculteit Industri\"ele Ingenieurswetenschappen}
+
+% ---------- Signature block ----------
+\newcommand{\SignatureBlock}[2]{% name, role, date label
+  \vspace{8mm}
+  \noindent\begin{minipage}[t]{0.55\linewidth}
+    \textbf{\color{KULBlue}#2}\\[10mm]
+    \rule{0.95\linewidth}{0.4pt}\\[-1mm]
+    \small #1
+  \end{minipage}
+%   \hfill
+%   \begin{minipage}[t]{0.4\linewidth}
+%     \textbf{\color{KULBlue}#3}\\[10mm]
+%     \rule{0.95\linewidth}{0.4pt}\\[-1mm]
+%     % \small \today
+%   \end{minipage}
+}
+
+% --- Vertical holiday shading ---
+% Width of one day on the chart (match your x unit)
+\def\myxunit{4pt} % if you change x unit below, change this too
+% One grey vertical band, 1 week wide, with an optional label
+\newcommand{\HolidayWeek}[2]{% label, monday date (YYYY-MM-DD)
+  \begin{scope}[on background layer]
+    \ganttvrule[
+      vrule/.append style={gray!15, solid, line width=\myxunit*7},
+      vrule offset=\myxunit*1.5, % half the band width; keep 3.5pt if \myxunit=2pt
+      vrule label node/.append style={black!70, rotate=90, anchor=south west, font=\scriptsize}
+    ]{#1}{#2}
+  \end{scope}
+}
+
+\ganttset{
+  time slot format=isodate,
+  vgrid, hgrid,
+%   bar label font=\footnotesize,
+%   group label font=\footnotesize\bfseries,
+%   milestone label font=\footnotesize,
+%   inline,
+  x unit=\myxunit,        % keep in sync with \myxunit above
+  y unit chart=30pt,
+  bar/.append style={rounded corners=2pt, white},
+  bar height=0.5,
+  bar left shift=1,
+  bar right shift=-1,
+  bar top shift=.35,
+  canvas/.append style={fill=none},
+  group/.append style={fill=KULGrey!15},
+  bar/.append style={fill=KULBlue!35},
+  milestone/.append style={fill=KULBlue},
+}
+
+
+% ---------- Document ----------
+\begin{document}
+\pagestyle{empty}
+
+% Header (closer to the KU Leuven look: blue accent, left-aligned)
+{\Large\bfseries\color{KULBlue}\ThesisTitle}\par
+\vspace{2pt}
+\textbf{\StudentName} \quad|\quad \Affiliation\par
+\textit{Supervisor: \Supervisor\quad|\quad Co-supervisor: \CoSupervisor}\par
+\DTMtoday
+
+% ---------- Supervisor signature ----------
+\vspace*{6mm}
+\SignatureBlock{\Supervisor}{Supervisor signature}
+
+
+\instructions{Keep this to one page. Write for an informed non-expert. Quantify scope and objectives. Reflect blackout periods in the Gantt. Discuss early with supervisors.}
+
+\paragraph{Positioning of the Thesis}
+\input{positioning.tex}
+
+\paragraph{Objectives}
+\input{objectives.tex}
+
+
+\paragraph{Planning}
+\input{planning.tex}
+
+
+% \paragraph{Planning Visualisation: Gantt Chart}
+% Example calendar: Feb–Sep 2026
+\begin{landscape}
+\resizebox{0.98\linewidth}{!}{%
+\input{gantt.tex}}
+\end{landscape}
+
+
+\end{document}
